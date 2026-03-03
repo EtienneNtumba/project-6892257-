@@ -1,0 +1,2 @@
+import{s}from"./index-NRW3R5jp.js";async function n(){const{data:a,error:t}=await s.from("applications").select("*, job:jobs(title, location, category)").order("applied_at",{ascending:!1});if(t)throw t;return a??[]}async function r(a,t,i){const{error:o}=await s.from("applications").update({status:t,staff_notes:null}).eq("id",a);if(o)throw o}export{n as g,r as u};
+//# sourceMappingURL=applications-RoaLnsvn.js.map

@@ -14,7 +14,7 @@ export default function Footer() {
                 <i className="ri-hospital-line text-2xl text-white"></i>
               </div>
               <div>
-                <h3 className="text-lg font-bold">OMS Polio</h3>
+                <h3 className="text-lg font-bold">Omics-Data-Solution Polio</h3>
                 <p className="text-xs text-gray-400">{t('nav.candidate')}</p>
               </div>
             </div>

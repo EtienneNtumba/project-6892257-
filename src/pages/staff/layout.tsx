@@ -24,12 +24,12 @@ export default function StaffLayout() {
   const menuItems = [
     { path: '/staff/dashboard', icon: 'ri-dashboard-line', label: t('staff.dashboard') },
     { path: '/staff/candidates', icon: 'ri-user-search-line', label: t('staff.candidates') },
-    { path: '/staff/jobs', icon: 'ri-briefcase-line', label: t('staff.jobs') },
+    { path: '/staff/jobs', icon: 'ri-briefcase-line', label: "Offres d'emploi" },
     { path: '/staff/applications', icon: 'ri-file-list-3-line', label: 'Candidatures' },
     { path: '/staff/payments', icon: 'ri-money-euro-circle-line', label: t('staff.payments') },
     { path: '/staff/evolution', icon: 'ri-line-chart-line', label: t('staff.evolution') },
     { path: '/staff/map', icon: 'ri-map-pin-line', label: t('staff.map') },
-    { path: '/staff/reports', icon: 'ri-file-chart-line', label: t('staff.reports') }
+    { path: '/staff/reports', icon: 'ri-file-chart-line', label: t('staff.reports') },
   ];
 
   const handleLogout = () => {
@@ -39,21 +39,28 @@ export default function StaffLayout() {
 
   return (
     <div className="min-h-screen bg-gray-50 flex">
-      {/* Toast Notifications */}
       <NotificationToast />
+
+      {/* Overlay pour fermer les notifications */}
+      {showNotifications && (
+        <div
+          className="fixed inset-0 z-30"
+          onClick={() => setShowNotifications(false)}
+        />
+      )}
 
       {/* Sidebar */}
       <aside className="w-64 bg-gradient-to-b from-emerald-800 to-emerald-900 text-white fixed h-full shadow-xl">
         <div className="p-6 border-b border-emerald-700">
           <Link to="/" className="flex items-center gap-3">
-            <img 
-              src="https://static.readdy.ai/image/324743c83dbf9561eff0780f18f1271c/298ee5eb87cce83e9ca0bf2b5ca5dc25.png" 
-              alt="OMICS Data Solutions" 
+            <img
+              src="https://static.readdy.ai/image/324743c83dbf9561eff0780f18f1271c/298ee5eb87cce83e9ca0bf2b5ca5dc25.png"
+              alt="OMICS Data Solutions"
               className="h-10 w-10 object-contain"
             />
             <div>
-              <h1 className="text-lg font-bold">OMS Polio</h1>
-              <p className="text-xs text-emerald-200">{t('staff.staffSpace')}</p>
+              <h1 className="text-lg font-bold">Omics-Data-Solution Polio</h1>
+              <p className="text-xs text-emerald-200">Espace Staff</p>
             </div>
           </Link>
         </div>
@@ -82,30 +89,28 @@ export default function StaffLayout() {
           <div className="px-2">
             <LanguageSwitcher variant="dark" />
           </div>
-          
           <div className="flex items-center gap-3 px-2">
             <div className="w-10 h-10 bg-emerald-600 rounded-full flex items-center justify-center">
               <i className="ri-user-line text-xl"></i>
             </div>
             <div className="flex-1 min-w-0">
               <p className="font-medium text-sm truncate">{user?.firstName} {user?.lastName}</p>
-              <p className="text-xs text-emerald-200">{t('staff.staffWHO')}</p>
+              <p className="text-xs text-emerald-200">Staff OMS</p>
             </div>
           </div>
           <button
             onClick={handleLogout}
-            className="w-full flex items-center justify-center gap-2 px-4 py-2 bg-emerald-700 hover:bg-emerald-600 rounded-lg transition-colors cursor-pointer whitespace-nowrap"
+            className="w-full flex items-center justify-center gap-2 px-4 py-2 bg-emerald-700 hover:bg-emerald-600 rounded-lg transition-colors cursor-pointer"
           >
             <i className="ri-logout-box-line"></i>
-            <span className="text-sm font-medium">{t('nav.logout')}</span>
+            <span className="text-sm font-medium">Déconnexion</span>
           </button>
         </div>
       </aside>
 
-      {/* Main Content */}
+      {/* Main */}
       <main className="flex-1 ml-64">
-        {/* Top Bar with Notifications */}
-        <div className="bg-white border-b border-gray-200 sticky top-0 z-30">
+        <div className="bg-white border-b border-gray-200 sticky top-0 z-40">
           <div className="px-6 py-4 flex items-center justify-end">
             <div className="relative">
               <button
@@ -120,10 +125,14 @@ export default function StaffLayout() {
                 )}
               </button>
 
-              <NotificationPanel
-                isOpen={showNotifications}
-                onClose={() => setShowNotifications(false)}
-              />
+              {showNotifications && (
+                <div onClick={(e) => e.stopPropagation()} className="relative z-50">
+                  <NotificationPanel
+                    isOpen={showNotifications}
+                    onClose={() => setShowNotifications(false)}
+                  />
+                </div>
+              )}
             </div>
           </div>
         </div>

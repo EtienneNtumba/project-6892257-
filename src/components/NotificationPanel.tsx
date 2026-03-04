@@ -37,7 +37,7 @@ export default function NotificationPanel({ onClose }: Props) {
   if (!user) return null;
 
   return (
-    <div className="absolute right-0 top-12 w-96 bg-white rounded-2xl shadow-2xl border border-gray-100 z-50 overflow-hidden">
+    <div onClick={(e) => e.stopPropagation()} className="absolute right-0 top-12 w-96 bg-white rounded-2xl shadow-2xl border border-gray-100 z-50 overflow-hidden">
       {/* Header */}
       <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100">
         <div className="flex items-center gap-2">
@@ -52,7 +52,7 @@ export default function NotificationPanel({ onClose }: Props) {
               Tout lire
             </button>
           )}
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-600 cursor-pointer">
+          <button onClick={(e) => { e.stopPropagation(); onClose(); }} className="text-gray-400 hover:text-gray-600 cursor-pointer">
             <i className="ri-close-line text-xl"></i>
           </button>
         </div>

@@ -17,6 +17,7 @@ export default function RegisterPage() {
     if (formData.password.length < 6) { setError('Le mot de passe doit contenir au moins 6 caractères.'); return; }
     setLoading(true);
     const success = await register({ email: formData.email, firstName: formData.firstName, lastName: formData.lastName, role: formData.accountType as 'user' | 'staff', phone: formData.phone, country: formData.country }, formData.password);
+    console.log({success})
     setLoading(false);
     if (!success) { setError("L'inscription a échoué. Cet email est peut-être déjà utilisé."); return; }
     navigate(formData.accountType === 'staff' ? '/staff' : '/user/profile');
@@ -33,7 +34,7 @@ export default function RegisterPage() {
         <div className="text-center mb-8">
           <Link to="/" className="inline-flex items-center space-x-3 cursor-pointer">
             <div className="w-12 h-12 bg-teal-500 rounded-lg flex items-center justify-center"><i className="ri-hospital-line text-2xl text-white"></i></div>
-            <div className="text-left"><h1 className="text-xl font-bold text-gray-900">OMS Polio</h1><p className="text-xs text-gray-600">{t('nav.candidate')}</p></div>
+            <div className="text-left"><h1 className="text-xl font-bold text-gray-900">Omics-Data-Solution Polio</h1><p className="text-xs text-gray-600">{t('nav.candidate')}</p></div>
           </Link>
         </div>
         <div className="bg-white rounded-2xl shadow-xl p-8">
